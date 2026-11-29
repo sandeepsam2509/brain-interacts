@@ -133,7 +133,7 @@ export default function SciencePage() {
             { title: "Shorthand, not labels", text: "Archetypes describe a tendency today. People can retake assessments and change." },
             { title: "Reasons shown", text: "Every suggestion explains itself in plain words." },
             { title: "Fair by default", text: "Personality alone never decides hiring, promotion or termination." },
-            { title: "Real roles", text: "Decode games are built around 85 roles across 14 industries." },
+            { title: "Real roles", text: "Decode games cover 90 roles in 14 industries, each at three experience levels." },
           ]}
         />
       </Band>

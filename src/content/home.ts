@@ -42,7 +42,7 @@ export const products = [
   {
     tag: "Game-based assessments",
     name: "Decode",
-    text: "Short job games for 85 roles across 14 industries. See how people really work.",
+    text: "Short workplace games for 90 roles across 14 industries. See how people really work.",
     href: routes.gamified,
     rule: "border-[#33415A]",
     tagColor: "text-ink-link",
@@ -99,7 +99,7 @@ export const matches = [
 
 export const matchSteps = [
   { n: "1", title: "Profile", text: "Each person takes a short assessment and gets a primary and secondary archetype." },
-  { n: "2", title: "Match", text: "Brain Suggests ranks the best and second-best person for each task, with reasons." },
+  { n: "2", title: "Match", text: "Type a task name and Corporate Brain suggests who fits it best." },
   { n: "3", title: "Decide", text: "A manager reviews the suggestion and assigns. Nothing is automatic." },
 ];
 
@@ -127,7 +127,7 @@ export const stories = [
 export const audiences = [
   {
     title: "CXOs",
-    text: "See organization-wide alignment, succession risk and where to deploy leaders for the biggest return.",
+    text: "See project status, who is free for work and who is ready for more, across the whole company.",
     link: "For CXOs",
     href: routes.ceo,
   },

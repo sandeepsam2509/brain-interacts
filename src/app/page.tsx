@@ -32,9 +32,9 @@ const industryChips = [
 ];
 
 const people = [
-  { img: "/site/8fc9f461.webp", alt: "Executives in a boardroom", title: "CXOs", text: "Organization-wide alignment, succession risk and where to deploy leaders.", link: "For CXOs", href: routes.ceo, bar: "bg-brand-red" },
-  { img: "/site/86bfbc2c.webp", alt: "A manager coaching a team member", title: "Managers", text: "Assign work by strengths, spot friction early and coach with evidence.", link: "For managers", href: routes.corporateBrain, bar: "bg-amber" },
-  { img: "/site/793df1a3.webp", alt: "Colleagues working together at a desk", title: "Employees", text: "Understand your working style and where you can grow.", link: "Take the free assessment", href: routes.snapshot, bar: "bg-brand-green" },
+  { img: "/site/8fc9f461.webp", alt: "Executives in a boardroom", title: "CXOs", text: "Project status, the bench and a talent grid with next steps, for the whole company.", link: "For CXOs", href: routes.ceo, bar: "bg-brand-red" },
+  { img: "/site/86bfbc2c.webp", alt: "A manager coaching a team member", title: "Managers", text: "Assign work by strengths, work through a queue of check-ins and nudges, and approve finished work.", link: "For managers", href: routes.corporateBrain, bar: "bg-amber" },
+  { img: "/site/793df1a3.webp", alt: "Colleagues working together at a desk", title: "Employees", text: "See your own results and SWOT, plan your week, and ask for a teammate or time away.", link: "Take the free assessment", href: routes.snapshot, bar: "bg-brand-green" },
 ];
 
 export default function HomePage() {
@@ -175,7 +175,7 @@ export default function HomePage() {
                 <h3 className="mt-3 flex h-8 items-center gap-2">
                   <img src="/brand/decode-wordmark-navy.svg" alt="Decode" className="h-7 w-auto" />
                 </h3>
-                <p className="mt-2 text-[14.5px] leading-[1.6] text-ink-body">Short job games for 85 roles across 14 industries.</p>
+                <p className="mt-2 text-[14.5px] leading-[1.6] text-ink-body">Short workplace games for 90 roles across 14 industries.</p>
                 <span className="mt-auto inline-block pt-3 font-semibold underline">Explore →</span>
               </div>
             </a>
@@ -231,8 +231,8 @@ export default function HomePage() {
             <p className="mt-4 leading-[1.65] text-ink-body">Working style sits beside the task board, so managers assign work by strengths, not just availability.</p>
             <ol className="m-0 mt-7 list-none space-y-4 p-0">
               {[
-                ["bg-red-tint text-brand-red", "Profile", "A short assessment gives a primary and secondary archetype."],
-                ["bg-amber-tint text-gold-ink", "Match", "Ranks the best and second-best person for each task, with reasons."],
+                ["bg-red-tint text-brand-red", "Profile", "A short assessment gives a Big Five profile, a primary and secondary archetype and a competency score."],
+                ["bg-amber-tint text-gold-ink", "Match", "Type a task name and it suggests who fits best. Projects rank recommended people by % fit."],
                 ["bg-green-tint text-green-ink", "Decide", "A manager reviews and assigns. Nothing is automatic."],
               ].map(([c, t, d], i) => (
                 <li key={t} className="flex gap-4">
@@ -263,7 +263,7 @@ export default function HomePage() {
               <p className="m-0 mt-2 text-[12px] text-ink-muted">Suggested lead: Integrator · 92% fit</p>
               </div>
               <h3 className="mt-4 text-[18px] font-semibold">Projects</h3>
-              <p className="mt-2 text-[14.5px] leading-[1.6] text-ink-body">Plan milestones and timelines, and get a best-fit lead and team suggested.</p>
+              <p className="mt-2 text-[14.5px] leading-[1.6] text-ink-body">Milestones, sub-projects and live alerts, with recommended people ranked by % fit.</p>
             </div>
             <div className="rounded-xl bg-white p-6">
               <div className="h-[92px]">
@@ -362,7 +362,7 @@ export default function HomePage() {
             <dl className="m-0 mt-7 flex flex-wrap gap-10">
               {[
                 ["10", "industries researched"],
-                ["85", "roles with job games"],
+                ["90", "roles with job games"],
                 ["3", "levels: org, team, person"],
               ].map(([v, l]) => (
                 <div key={l}>
@@ -382,9 +382,9 @@ export default function HomePage() {
           </div>
           <div className="space-y-4">
             {[
-              ["border-brand-red", "Team Analytics", "For leadership", "bg-red-tint text-brand-red", "bg-brand-red", ["Team mix of working styles against your company goals", "Where a team is missing a strength, and who could fill it", "Friction risks between people before they slow work"]],
-              ["border-amber", "People Analytics", "For managers", "bg-amber-tint text-gold-ink", "bg-amber", ["Primary and secondary archetype for every person", "Strengths, skill gaps and a growth plan", "Best-fit person for each task, with reasons"]],
-              ["border-brand-green", "Behavioral Analytics", "For HR", "bg-green-tint text-green-ink", "bg-brand-green", ["How people decide under pressure, from job games", "Early signals for attrition, fit and readiness", "Big Five profiles mapped to real roles"]],
+              ["border-brand-red", "Team Analytics", "For leadership", "bg-red-tint text-brand-red", "bg-brand-red", ["Work finished, overdue and open tasks per person, by team", "Project status by vertical, with live alerts", "Bench people matched to where they fit best"]],
+              ["border-amber", "People Analytics", "For managers", "bg-amber-tint text-gold-ink", "bg-amber", ["Big Five profile, archetype and competency score for every person", "Strengths, watch-outs and a manager's action queue", "Best-fit person for each task, ranked by % fit"]],
+              ["border-brand-green", "Behavioral Analytics", "For HR", "bg-green-tint text-green-ink", "bg-brand-green", ["How people handle real job situations, from Decode games", "A talent grid with a next step for each group", "Development plans from role fit and skill gaps"]],
             ].map(([bar, t, tag, tagc, dot, items]) => (
               <div key={t as string} className={`rounded-xl border-l-4 bg-white p-5 text-ink ${bar}`}>
                 <p className="m-0 flex items-center gap-2.5">

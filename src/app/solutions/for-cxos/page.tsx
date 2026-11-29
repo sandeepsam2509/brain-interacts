@@ -9,14 +9,14 @@ import { routes } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "For CXOs",
-  description: "Organization-wide alignment, succession risk and where to put your leaders, from one Leadership view in Corporate Brain.",
+  description: "Project status, the bench and a talent grid with next steps, from the Leadership portal in Corporate Brain.",
   alternates: { canonical: routes.ceo },
 };
 
 const questions = [
-  ["“Are our teams built for this year's goal?”", "See the mix of working styles in every team against the goal you set: growth, customer, operational and more."],
-  ["“Who are our key people, and who is next?”", "Key-person and succession insights show where one exit would hurt, and who is ready to step up."],
-  ["“Where should our leaders go?”", "Match leaders to the projects and teams that need their strengths most."],
+  ["“Are our priorities on track?”", "Company priorities become projects, with status by vertical and live alerts when a project is late, at risk or has nobody on it."],
+  ["“Who is free, and where should they go?”", "The bench shows everyone without active work, their best-fit project and a Where to deploy view, before you hire."],
+  ["“Who is ready for more, and who needs support?”", "The Alert report sorts people into groups such as untapped potential or needs development, each with a suggested next step."],
 ];
 
 const proof = ["megamech-promoting-the-right-people-into-supervision", "redington-turning-the-bench-into-a-growth-engine", "bvg-fixing-the-floor-not-the-people"];
@@ -35,7 +35,7 @@ export default function ForCxosPage() {
         crumbs={[{ label: "Home", href: routes.home }, { label: "Solutions" }, { label: "For CXOs" }]}
         eyebrow="For CXOs"
         title="See the whole company, not just the org chart."
-        lead="Organization-wide alignment, succession risk and where to put your leaders, from one Leadership view."
+        lead="Project status, who is free for work and who is ready for more, from one Leadership portal."
         actions={[
           { label: "Get a demo", href: enquiryHref("demo") },
           { label: "Read the CXO reading path", href: "#reading-path" },
@@ -58,21 +58,30 @@ export default function ForCxosPage() {
       <Band tone="navy">
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <div>
-            <Head dark eyebrow="Leadership view" title="One screen for the whole company." />
+            <Head dark eyebrow="Leadership portal" title="One workspace for the whole company." />
             <div className="[&_li]:text-on-navy">
-              <Checks items={["Organization-wide view of working styles and skills", "Team mix against six company goals", "Key-person and succession insights", "Hiring pipeline and company reports"]} />
+              <Checks
+                items={[
+                  "A dashboard of what needs a decision today: overdue work, work due soon, people free for new work",
+                  "Every person's Big Five profile, archetype and competency score",
+                  "Projects with live alerts and recommended people by % fit",
+                  "Hiring openings linked to the projects that need them",
+                  "The bench, the Alert report and development plans",
+                  "Reports that open “In plain words”, framed by fiscal quarter",
+                ]}
+              />
             </div>
           </div>
           <div className="rounded-2xl bg-white p-6 text-ink">
             <div className="flex justify-between text-[14px]">
-              <strong>Leadership view</strong>
+              <strong>Leadership dashboard</strong>
               <span className="text-ink-muted">Example</span>
             </div>
             <dl className="m-0 mt-4 grid grid-cols-3 gap-3">
               {[
-                ["7 / 12", "Teams aligned to goal", "text-brand-red"],
-                ["4", "Key-person risks", "text-gold-ink"],
-                ["9", "Ready successors", "text-green-ink"],
+                ["64%", "Average project progress", "text-brand-red"],
+                ["4", "Tasks overdue", "text-gold-ink"],
+                ["9", "People free for work", "text-green-ink"],
               ].map(([v, l, c]) => (
                 <div key={l} className="rounded-lg bg-cloud p-3">
                   <dt className={`font-display text-[24px] font-bold ${c}`}>{v}</dt>
@@ -80,12 +89,13 @@ export default function ForCxosPage() {
                 </div>
               ))}
             </dl>
-            <ul className="m-0 mt-4 list-none space-y-2.5 p-0">
+            <p className="mt-4 mb-2 text-[12.5px] font-semibold text-ink">Project status by vertical</p>
+            <ul className="m-0 list-none space-y-2.5 p-0">
               {[
                 ["Sales", 72, "bg-brand-green"],
-                ["Operations", 54, "bg-amber"],
-                ["Product", 81, "bg-brand-green"],
-                ["Finance", 38, "bg-brand-red"],
+                ["Marketing", 54, "bg-amber"],
+                ["Execution", 81, "bg-brand-green"],
+                ["IT", 38, "bg-brand-red"],
               ].map(([t, v, c]) => (
                 <li key={t as string} className="grid grid-cols-[90px_1fr] items-center gap-3 text-[13px]">
                   <span>{t}</span>

@@ -36,9 +36,9 @@ export default function ReduceAttritionPage() {
           <div className="relative">
             <img src="/site/793df1a3.webp" alt="Colleagues talking at work" className="aspect-[3/2] w-full rounded-2xl object-cover" />
             <div className="absolute -bottom-5 left-5 max-w-[300px] rounded-xl bg-white p-4 text-ink shadow-xl">
-              <p className="m-0 text-[11px] font-semibold tracking-[0.1em] text-brand-red uppercase">Early signal</p>
-              <p className="m-0 mt-1 font-semibold">3 people in Ops show flight-risk patterns</p>
-              <p className="m-0 mt-1 text-[13px] text-ink-muted">Cause: role mismatch, not pay · Example</p>
+              <p className="m-0 text-[11px] font-semibold tracking-[0.1em] text-brand-red uppercase">Alert report · Untapped potential</p>
+              <p className="m-0 mt-1 font-semibold">3 people in Operations</p>
+              <p className="m-0 mt-1 text-[13px] text-ink-muted">Usually a support or role problem: fix the setup · Example</p>
             </div>
           </div>
         }
@@ -62,9 +62,9 @@ export default function ReduceAttritionPage() {
           cols={4}
           items={[
             { title: "Find the real cause", text: "Root cause analytics studies the people who stay and the people who leave, and finds the pattern.", link: { label: "Root cause analytics", href: routes.rootCause } },
-            { title: "See risk early", text: "Corporate Brain flags role and team mismatches before they turn into resignations.", link: { label: "Corporate Brain", href: routes.corporateBrain } },
-            { title: "Hire for fit", text: "Decode job games check fit for the real role before the offer letter.", link: { label: "Decode", href: routes.gamified } },
-            { title: "Act and measure", text: "Managers get coaching guides for each working style, and you track the change.", link: { label: "Corporate Brain", href: routes.corporateBrain } },
+            { title: "See who needs attention", text: "Corporate Brain's Alert report sorts people into groups, such as untapped potential or not the right fit right now, each with a suggested next step.", link: { label: "Corporate Brain", href: routes.corporateBrain } },
+            { title: "Hire for fit", text: "Decode workplace games show how a candidate handles the real job, with interview questions on the gaps, before the offer letter.", link: { label: "Decode", href: routes.gamified } },
+            { title: "Act and measure", text: "Managers get a queue of check-ins, reassessments and nudges. Development plans and reassessments show what changed.", link: { label: "Corporate Brain", href: routes.corporateBrain } },
           ]}
         />
       </Band>

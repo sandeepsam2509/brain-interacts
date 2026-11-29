@@ -24,14 +24,33 @@ const answers: [string, string][] = [
   ["Corporate Brain working-style and skills view", routes.corporateBrain],
   ["Root cause analytics + Corporate Brain signals", routes.rootCause],
 ];
-// Skills Decode measures in every game, shown as an illustrative report.
+// The six behaviours Decode measures in every game, shown as an illustrative report.
 const sample: [string, number, string][] = [
   ["Analytical Thinking", 82, "bg-brand-green"],
-  ["Detail Orientation", 74, "bg-brand-green"],
-  ["Resilience", 58, "bg-amber"],
   ["Learning Agility", 88, "bg-brand-green"],
+  ["Resilience", 58, "bg-amber"],
+  ["Detail Orientation", 74, "bg-brand-green"],
   ["Integrity", 91, "bg-brand-green"],
+  ["Communication", 36, "bg-brand-red"],
 ];
+
+// Each industry's Decode game and role areas, from the Decode product (Nov 2026).
+const decodeGame: Record<string, { game: string; industry: string; roles: string[] }> = {
+  "banking-and-financial-services": { game: "Branch Counter", industry: "Banking & Financial Services", roles: ["Branch Banking", "Credit & Lending", "Collections & Recovery", "Wealth Management", "Operations & Compliance", "HR"] },
+  insurance: { game: "Policy Desk", industry: "Insurance", roles: ["Agency & Distribution", "Underwriting", "Claims", "Policy Servicing", "Actuarial & Risk", "HR"] },
+  ites: { game: "Contact Floor", industry: "BPO / IT-enabled Services", roles: ["Customer Support", "Quality & Training", "Workforce Management", "Back Office (F&A)", "Outbound Sales", "HR"] },
+  "retail-and-e-commerce": { game: "Store Floor", industry: "Retail & E-commerce", roles: ["Store Sales", "Merchandising & Buying", "E-commerce Operations", "Store Operations & Inventory", "Customer Experience", "HR"] },
+  "fmcg-and-consumer-goods": { game: "Market Beat", industry: "FMCG & Consumer Goods", roles: ["Sales & Distribution", "Brand & Marketing", "Supply Chain & Planning", "Plant Operations", "Key Accounts & Modern Trade", "HR"] },
+  "healthcare-and-pharmaceuticals": {
+    game: "Lab & Ward",
+    industry: "Pharma & Healthcare",
+    roles: ["Pharma Production", "Quality Control & Assurance", "Medical Sales", "Regulatory Affairs", "Hospital Operations", "Discovery Chemistry", "Analytical Development", "Process Chemistry & Scale-up", "Biologics Development", "Client Project Management", "HR"],
+  },
+  "logistics-and-supply-chain": { game: "Control Room", industry: "Logistics & Supply Chain", roles: ["Warehouse Operations", "Transportation & Fleet", "EXIM & Freight Forwarding", "Supply Chain Planning", "Last-mile Delivery", "HR"] },
+  telecommunication: { game: "Network Hub", industry: "Telecom", roles: ["Network Operations", "Field Engineering", "Customer Service", "Sales & Distribution", "Enterprise Solutions", "HR"] },
+  education: { game: "Staff Room", industry: "Education & EdTech", roles: ["Teaching", "Admissions & Counselling", "Instructional Design", "Learner Success & Operations", "School Administration", "HR"] },
+  "hospitality-and-travel": { game: "Front Desk", industry: "Hospitality & Travel", roles: ["Front Office", "Food & Beverage", "Housekeeping", "Travel & Tours", "Sales & Revenue", "HR"] },
+};
 
 // Industry to the closest customer story.
 const storyFor: Record<string, string> = {
@@ -45,6 +64,7 @@ export default async function IndustryPage({ params }: Props) {
   const ind = findIndustry((await params).slug);
   if (!ind) notFound();
   const short = ind.short.split(" & ")[0].toLowerCase();
+  const game = decodeGame[ind.id];
   const story = findStory(storyFor[ind.id] ?? "bvg-fixing-the-floor-not-the-people") ?? stories[0];
 
   return (
@@ -104,9 +124,26 @@ export default async function IndustryPage({ params }: Props) {
       <section className="bg-cloud">
         <div className={`${wrap} grid items-center gap-10 py-16 md:py-20 lg:grid-cols-2`}>
           <div>
-            <Eyebrow>Decode for {short}</Eyebrow>
+            <Eyebrow>{game ? `Decode · the ${game.game} game` : `Decode for ${short}`}</Eyebrow>
             <h2 className="text-[clamp(26px,3vw,38px)] leading-tight font-bold text-ink">A day in the job, in 15 to 30 minutes.</h2>
-            <p className="mt-3 max-w-[520px] text-ink-body">Candidates play the real job: customers, documents and decisions. You get a score for each skill and what they did in each situation.</p>
+            <p className="mt-3 max-w-[520px] text-ink-body">
+              The person plays a working day in a realistic job: chats, documents to check, cards to sort and decisions to make. The same answers score their job
+              skills and six behaviours, and you get interview questions on the gaps.
+            </p>
+            {game && (
+              <>
+                <p className="mt-5 mb-2 text-[13px] font-semibold text-ink">
+                  Role areas in {game.industry}, each at Fresher, Intermediate and Senior level
+                </p>
+                <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+                  {game.roles.map((r) => (
+                    <li key={r} className="rounded-full border border-rule-strong bg-white px-3 py-1 text-[13px] text-ink-body">
+                      {r}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
             <a href={routes.gamified} className="mt-6 inline-block rounded-lg bg-brand-red px-5 py-3 font-semibold text-white no-underline hover:bg-brand-red-dark">
               Preview the games
             </a>
@@ -116,6 +153,11 @@ export default async function IndustryPage({ params }: Props) {
               <strong className="text-ink">{ind.roles[0]} · Fresher</strong>
               <span className="text-ink-muted">Sample report</span>
             </div>
+            <p className="mt-0 mb-4 flex items-baseline gap-2">
+              <span className="font-display text-[34px] leading-none font-bold text-ink">78</span>
+              <span className="rounded-full bg-green-tint px-2.5 py-0.5 text-[12px] font-semibold text-green-ink">Strong</span>
+              <span className="text-[12.5px] text-ink-muted">ready, little supervision</span>
+            </p>
             <ul className="m-0 list-none space-y-3 p-0">
               {sample.map(([k, v, c]) => (
                 <li key={k} className="grid grid-cols-[140px_1fr_28px] items-center gap-3 text-[13.5px] text-ink">
@@ -127,7 +169,9 @@ export default async function IndustryPage({ params }: Props) {
                 </li>
               ))}
             </ul>
-            <p className="mt-4 mb-0 text-[12px] text-ink-muted">Illustrative scores. Skills shown are measured in every Decode game.</p>
+            <p className="mt-4 mb-0 text-[12px] text-ink-muted">
+              Illustrative scores. Bands: Strong 70–100, Proficient 40–69, Developing 0–39. These six behaviours are measured in every Decode game.
+            </p>
           </div>
         </div>
       </section>

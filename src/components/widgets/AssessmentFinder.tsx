@@ -94,7 +94,7 @@ function recommend(a: Answers): { blocks: Block[]; delivery: string } {
 
   const delivery =
     a.volume === "large"
-      ? "Run at scale through Corporate Brain: automated scoring, dashboards and profiles synced to your ATS."
+      ? "Run at scale through Corporate Brain: automated scoring, dashboards, and people kept in sync with your HR system."
       : a.volume === "medium"
         ? "Delivered through Corporate Brain, with our experts reviewing results and benchmarks with you."
         : "Expert-led: we run the assessments and walk you through every result in a debrief.";
