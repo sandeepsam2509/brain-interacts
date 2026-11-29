@@ -80,15 +80,15 @@ export const mainNav: MainNavItem[] = [
       {
         title: "Products",
         items: [
-          { label: "Corporate Brain", href: routes.corporateBrain, description: "People analytics and task intelligence", dot: "red", chips: ["Leadership view", "Manager view", "Employee view"] },
-          { label: "Decode", href: routes.gamified, description: "Game-based assessments for 85 roles", dot: "amber" },
+          { label: "Corporate Brain", href: routes.corporateBrain, description: "People analytics and task intelligence", dot: "red", chips: ["Leadership portal", "Manager portal", "Employee portal"] },
+          { label: "Decode", href: routes.gamified, description: "Game-based assessments for 90 roles", dot: "amber" },
           { label: "FinCheck", href: routes.finCheck, description: "Behavioral risk intelligence for lenders", dot: "green", badge: "Coming soon" },
         ],
       },
       {
         title: "Why trust it",
         items: [
-          { label: "How it works", href: routes.howItWorks, description: "From profile to match to decision" },
+          { label: "How it works", href: routes.howItWorks, description: "Assess, deploy, track, develop" },
           { label: "The science", href: routes.science, description: "THE BRAIN and the Big Five" },
           { label: "Trust & security", href: routes.trust, description: "How we protect your data under DPDP" },
           { label: "Integrations", href: routes.integrations, description: "Connect your HR tools" },
@@ -114,7 +114,7 @@ export const mainNav: MainNavItem[] = [
       {
         title: "By role",
         items: [
-          { label: "For CXOs", href: routes.ceo, description: "Alignment and succession risk", dot: "red" },
+          { label: "For CXOs", href: routes.ceo, description: "Priorities, bench and talent", dot: "red" },
           { label: "For HR heads", href: routes.gamified, description: "Hiring, retention, development", dot: "amber" },
           { label: "For managers", href: routes.corporateBrain, description: "Team fit and coaching", dot: "green" },
         ],

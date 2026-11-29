@@ -20,8 +20,8 @@ const btnGhostDark = "inline-flex items-center rounded-lg border border-navy-lin
 const principles = [
   ["Archetypes are shorthand, not labels.", ""],
   ["Look at the mix, not just the individual.", ""],
-  ["Every suggestion shows its reasons.", ""],
-  ["Development, not only selection.", "People can retake assessments."],
+  ["Plain words, every time.", "Reports open with a plain-language summary, and every metric has a one-line definition."],
+  ["Development, not only selection.", "Results become development plans, and people can be reassessed."],
   ["Fair by default.", "Personality alone should never decide hiring, promotion or termination."],
   ["Customer data stays with the customer.", "A separate database per customer, shown by role, and corrected or deleted on request."],
 ];
@@ -84,15 +84,15 @@ export default function AboutPage() {
             <p className={`${eyebrow} text-brand-red`}>What we believe</p>
             <h2 className={`${h2} mt-3 text-ink`}>How people work and what they can do are both measurable.</h2>
             <p className="mt-5 leading-[1.7] text-ink-body">
-              Companies decide better when they can see working style and ability side by side with their goals. So we built a behavioral layer that
+              Companies decide better when they can see working style and ability side by side with the work. So we built a behavioral layer that
               connects leadership, managers and employees.
             </p>
             <p className="mt-4 leading-[1.7] text-ink-body">
-              It turns working style, skills and daily interactions into clear suggestions: who should lead a project, who could take a task, and how to
-              support each person.
+              It turns working style, skills and workload into clear suggestions: who should join a project, who could take a task, who on the bench
+              fits where, and what each person needs next.
             </p>
             <p className="mt-6 border-l-[3px] border-brand-red pl-4 font-display text-[20px] leading-[1.35] font-semibold text-ink">
-              The software ranks and explains. People decide.
+              The software ranks and suggests. People decide.
             </p>
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -123,8 +123,8 @@ export default function AboutPage() {
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {[
               ["/site/9b9a9a4e.webp", "bg-brand-red", "Working style", "A short assessment based on the Big Five gives each person a primary and secondary archetype, matched to ten Corporate Brain archetypes."],
-              ["/site/5fa91dc1.webp", "bg-amber", "Skills", "A foundation-level technical check for each function shows strong, developing and needed areas."],
-              ["/site/8fc9f461.webp", "bg-brand-green", "Company goals", "Leadership picks a goal in one of six categories, and the platform recommends how teams and individuals should pursue it."],
+              ["/site/5fa91dc1.webp", "bg-amber", "Skills", "A short Decode workplace game, set in the person's own industry and role, gives a technical score instead of a quiz."],
+              ["/site/8fc9f461.webp", "bg-brand-green", "Work", "Projects, tasks, workload and bench time sit in the same place, so results decide who is recommended for each piece of work."],
             ].map(([img, b, t, d]) => (
               <div key={t} className="overflow-hidden rounded-xl bg-white">
                 <img src={img} alt="" className="h-[150px] w-full object-cover" />
@@ -137,8 +137,8 @@ export default function AboutPage() {
             ))}
           </div>
           <div className="mt-6 flex flex-wrap items-center gap-2.5">
-            <span className="text-[14px] font-semibold text-ink">Six goal categories:</span>
-            {["Financial", "Growth", "Customer", "Operational", "Innovation", "Capability"].map((g) => (
+            <span className="text-[14px] font-semibold text-ink">One loop:</span>
+            {["Assess", "Understand", "Deploy", "Track", "Develop"].map((g) => (
               <span key={g} className="rounded-full border border-rule-strong bg-white px-3 py-1 text-[13px] text-ink-body">
                 {g}
               </span>
